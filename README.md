@@ -74,7 +74,7 @@ Jalankan:
 Game menggunakan ncurses. Gunakan WSL Ubuntu agar dapat dijalankan dari lingkungan Linux di Windows.
 
 ```bash
-git clone https://github.com/aditdeva032-web/BUBBLE-SHOOTER..git
+git clone "https://github.com/aditdeva032-web/BUBBLE-SHOOTER..git" BUBBLE-SHOOTER
 cd BUBBLE-SHOOTER.
 sudo apt update
 sudo apt install build-essential libncurses-dev
