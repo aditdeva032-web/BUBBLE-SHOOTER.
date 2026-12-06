@@ -34,10 +34,10 @@ BUBBLE-SHOOTER/
 
 | Nama | Pembagian Tugas |
 |---|---|
-| Deva | Penyusun kode |
-| Naufal | Penyusun kode |
-| Salman | Pembuat laporan |
-| Ilham | Pencari referensi |
+| Deva Arditia Suwitka| Penyusun kode |
+| Naufal Reifan Nazriel Auli| Penyusun kode |
+| Salman Alfarozy | Pembuat laporan |
+| Ilham Hapisin| Pencari referensi |
 
 ## Kompilasi di Linux / Ubuntu
 
