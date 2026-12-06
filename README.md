@@ -84,5 +84,4 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bubble-shooter -lncurses
 
 ## Penyimpanan Skor
 
-File data/scores.txt disediakan untuk menyimpan catatan skor permainan.
-Pastikan program menggunakan path tersebut jika ingin membaca atau menulis data skor.
+File data/scores.txt disediakan untuk menyimpan catatan skor dan terakhir level yang di menangkan.
