@@ -48,12 +48,6 @@ bool isBubble(char tile) {
            tile == 'Y' || tile == 'P';
 }
 
-
-// ==========================================
-// ==========================================
-// PENYIMPANAN OTOMATIS HASIL PERMAINAN
-// ==========================================
-
 bool saveGameResult(const string& result) {
     ofstream scores("data/scores.txt", ios::app);
     ofstream history("data/game_history.txt", ios::app);
@@ -88,9 +82,6 @@ bool saveGameResult(const string& result) {
 
     return scores.good() && history.good();
 }
-
-// INISIALISASI NCURSES
-// ==========================================
 
 void initializeGame() {
     srand(static_cast<unsigned int>(time(nullptr)));
