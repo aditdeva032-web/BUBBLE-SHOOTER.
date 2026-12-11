@@ -10,10 +10,6 @@
 
 using namespace std;
 
-// ==========================================
-// KONFIGURASI
-// ==========================================
-
 const string GAME_NAME = "BUBBLE SHOOTER";
 
 const int MENU_COUNT = 3;
@@ -27,10 +23,6 @@ const string menuOptions[MENU_COUNT] = {
 };
 
 using Board = char[ROWS][BOARD_COLS];
-
-// ==========================================
-// DATA PERMAINAN
-// ==========================================
 
 Board board;
 int iceHP[ROWS][BOARD_COLS] = {};
@@ -55,11 +47,6 @@ bool isBubble(char tile) {
            tile == 'Y' || tile == 'P';
 }
 
-
-// ==========================================
-// INISIALISASI NCURSES
-// ==========================================
-
 void initializeGame() {
     srand(static_cast<unsigned int>(time(nullptr)));
     initscr();
@@ -81,10 +68,6 @@ void initializeGame() {
     init_pair(9, COLOR_CYAN, COLOR_BLACK);
     init_pair(10, COLOR_YELLOW, COLOR_BLACK);
 }
-
-// ==========================================
-// ANIMASI PEMBUKA
-// ==========================================
 
 void openingAnimation() {
     clear();
@@ -109,10 +92,6 @@ void openingAnimation() {
     napms(700);
 }
 
-// ==========================================
-// MENU
-// ==========================================
-
 void drawMenu(int selected) {
     clear();
 
@@ -128,7 +107,6 @@ void drawMenu(int selected) {
 
     box(stdscr, 0, 0);
 
-    // Gelembung dekoratif
     attron(COLOR_PAIR(1) | A_BOLD);
     mvaddch(2, 5, 'o');
     mvaddch(4, 9, 'O');
@@ -141,7 +119,6 @@ void drawMenu(int selected) {
     mvaddch(2, width - 12, '*');
     attroff(COLOR_PAIR(6) | A_BOLD);
 
-    // Logo Bubble Shooter
     attron(COLOR_PAIR(1) | A_BOLD);
     mvprintw(3, (width - 13) / 2, "B U B B L E");
     attroff(COLOR_PAIR(1) | A_BOLD);
@@ -150,17 +127,14 @@ void drawMenu(int selected) {
     mvprintw(4, (width - 15) / 2, "S H O O T E R");
     attroff(COLOR_PAIR(2) | A_BOLD);
 
-    // Pemisah
     attron(COLOR_PAIR(3));
     mvhline(6, 4, ACS_HLINE, width - 8);
     attroff(COLOR_PAIR(3));
 
-    // Label menu
     attron(COLOR_PAIR(9) | A_BOLD);
     mvprintw(8, (width - 6) / 2, "SELECT");
     attroff(COLOR_PAIR(9) | A_BOLD);
 
-    // Pilihan menu
     for (int i = 0; i < MENU_COUNT; i++) {
         int y = 10 + i * 2;
         int x = (width - 30) / 2;
@@ -187,10 +161,6 @@ void drawMenu(int selected) {
 
     refresh();
 }
-
-// ==========================================
-// INSTRUCTIONS
-// ==========================================
 
 void showInstructions() {
     clear();
@@ -250,10 +220,6 @@ void showInstructions() {
     refresh();
     getch();
 }
-
-// ==========================================
-// MEMBUAT FORMASI PAPAN
-// ==========================================
 
 int getColorCount() {
     if (level <= 3) return 3;
@@ -389,9 +355,6 @@ void initializeBoard() {
     nextBubble = chooseSmartBubble();
 }
 
-// WARNA GELEMBUNG
-// ==========================================
-
 int getBubbleColor(char bubble) {
     switch (bubble) {
         case 'R': return 5;
@@ -402,10 +365,6 @@ int getBubbleColor(char bubble) {
         default: return 3;
     }
 }
-
-// ==========================================
-// MENGGAMBAR PAPAN PERMAINAN
-// ==========================================
 
 void drawGame() {
     clear();
@@ -436,7 +395,6 @@ void drawGame() {
     int startX = (width - BOARD_COLS * 2) / 2;
     int startY = 4;
 
-    // Papan gelembung dan rintangan
     for (int row = 0; row < ROWS; row++) {
         for (int col = 0; col < BOARD_COLS; col++) {
             char tile = board[row][col];
@@ -461,7 +419,6 @@ void drawGame() {
         }
     }
 
-    // Panduan bidik vertikal
     int guideX = startX + shooterCol * 2;
 
     for (int row = ROWS - 1; row >= 0; row--) {
@@ -477,7 +434,6 @@ void drawGame() {
     mvaddch(startY + ROWS + 1, guideX, ':');
     attroff(COLOR_PAIR(3) | A_DIM);
 
-    // Meriam arcade
     int shooterX = startX + shooterCol * 2;
     int shooterY = startY + ROWS + 2 + recoilOffset;
 
@@ -488,7 +444,6 @@ void drawGame() {
     mvprintw(shooterY + 3, shooterX - 3, " \\___/");
     attroff(COLOR_PAIR(3) | A_BOLD);
 
-    // Peluru aktif di tengah meriam
     attron(COLOR_PAIR(getBubbleColor(currentBubble)) | A_BOLD);
     mvaddch(shooterY + 2, shooterX, 'O');
     attroff(COLOR_PAIR(getBubbleColor(currentBubble)) | A_BOLD);
@@ -504,10 +459,6 @@ void drawGame() {
 
     refresh();
 }
-
-// ==========================================
-// SISTEM MATCH-3 DAN ANIMASI
-// ==========================================
 
 using Position = pair<int, int>;
 
@@ -566,7 +517,6 @@ void animatePop(const vector<Position>& cluster) {
     const int particleDY[8] = {0, 0, -1, 1, -1, -1, 1, 1};
     const char effects[4] = {'*', '+', 'x', '.'};
 
-    // Partikel mengikuti warna asli setiap gelembung
     for (int frame = 0; frame < 4; frame++) {
         drawGame();
 
@@ -617,7 +567,6 @@ void removeFloatingBubbles() {
     const int dr[] = {-1, -1, -1, 0, 0, 1, 1, 1};
     const int dc[] = {-1, 0, 1, -1, 1, -1, 0, 1};
 
-    // Semua objek di baris atas menjadi penyangga.
     for (int col = 0; col < BOARD_COLS; col++) {
         if (board[0][col] != ' ') {
             connected[0][col] = true;
@@ -625,7 +574,6 @@ void removeFloatingBubbles() {
         }
     }
 
-    // Batu dan es juga dapat menjadi penyangga.
     while (!pending.empty()) {
         Position current = pending.front();
         pending.pop();
@@ -646,7 +594,6 @@ void removeFloatingBubbles() {
         }
     }
 
-    // Hanya gelembung warna yang boleh jatuh.
     vector<Position> floating;
 
     for (int row = 0; row < ROWS; row++) {
@@ -662,7 +609,6 @@ void removeFloatingBubbles() {
     int startX = (getmaxx(stdscr) - BOARD_COLS * 2) / 2;
     int startY = 4;
 
-    // Efek kilatan sebelum gelembung jatuh
     for (int flash = 0; flash < 2; flash++) {
         drawGame();
 
@@ -678,17 +624,14 @@ void removeFloatingBubbles() {
         napms(70);
     }
 
-    // Animasi jatuh bertahap
     for (int step = 1; step <= 6; step++) {
         drawGame();
 
-        // Sembunyikan posisi awal gelembung
         for (const Position& pos : floating) {
             mvaddch(startY + pos.first,
                     startX + pos.second * 2, ' ');
         }
 
-        // Gambar gelembung pada posisi baru
         for (const Position& pos : floating) {
             int y = startY + pos.first + step;
             char bubble = board[pos.first][pos.second];
@@ -704,7 +647,6 @@ void removeFloatingBubbles() {
         napms(65);
     }
 
-    // Hapus gelembung setelah animasi selesai
     for (const Position& pos : floating) {
         board[pos.first][pos.second] = ' ';
     }
@@ -722,16 +664,11 @@ bool isBoardEmpty() {
     return true;
 }
 
-// ==========================================
-// SISTEM PENEMBAKAN
-// ==========================================
-
 char chooseSmartBubble() {
     const char colors[] = { 'R', 'G', 'B', 'Y', 'P' };
     int counts[5] = {};
     int scores[5] = {};
 
-    // Hitung warna yang masih ada di papan.
     for (int row = 0; row < ROWS; row++) {
         for (int col = 0; col < BOARD_COLS; col++) {
             for (int i = 0; i < 5; i++) {
@@ -742,7 +679,6 @@ char chooseSmartBubble() {
         }
     }
 
-    // Cari peluang mencocokkan warna pada kolom tembak.
     for (int col = 1; col < BOARD_COLS - 1; col++) {
         int targetRow = -1;
 
@@ -889,19 +825,11 @@ void shootBubble() {
     drawGame();
 }
 
-// ==========================================
-// PAUSE
-// ==========================================
-
 void pauseGame() {
     mvprintw(2, 2, "GAME PAUSED - Press any key to continue");
     refresh();
     getch();
 }
-
-// ==========================================
-// GAME LOOP TAHAP 2
-// ==========================================
 
 int showVictoryScreen() {
     int h, w;
@@ -1062,7 +990,6 @@ void drawLevelMap(int selected) {
              "ADVENTURE JOURNEY");
     attroff(COLOR_PAIR(3));
 
-    // Jalur penghubung antarlevel
     for (int i = 0; i < 9; i++) {
         int x1 = mapNodeX(i, width);
         int y1 = mapNodeY(i, height);
@@ -1082,7 +1009,6 @@ void drawLevelMap(int selected) {
         attroff(COLOR_PAIR(1) | A_BOLD);
     }
 
-    // Titik level
     for (int i = 0; i < 10; i++) {
         int number = pageStart + i;
         int x = mapNodeX(i, width);
@@ -1247,10 +1173,6 @@ void startGame(int chosenLevel) {
     }
 }
 
-// ==========================================
-// MENU INTERAKTIF
-// ==========================================
-
 void mainMenu() {
     int selected = 0;
     bool running = true;
@@ -1300,15 +1222,10 @@ void mainMenu() {
     }
 }
 
-// ==========================================
-// MAIN
-// ==========================================
-
 int main() {
     initializeGame();
 
     openingAnimation();
-
     mainMenu();
 
     clear();
