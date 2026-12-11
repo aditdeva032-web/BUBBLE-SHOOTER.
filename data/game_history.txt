@@ -1,4 +1,2 @@
 BUBBLE SHOOTER - GAME HISTORY
 =============================
-Player | Level 1 | WIN | Score: 680 | 2026-12-12 00:02:01
-Player | Level 2 | WIN | Score: 2050 | 2026-12-12 00:02:26
