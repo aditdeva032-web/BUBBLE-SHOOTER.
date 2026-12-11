@@ -1,4 +1,2 @@
 BUBBLE SHOOTER - SCORE RECORDS
 =============================
-Player | Score: 680 | Level: 1 | WIN | 2026-12-12 00:02:01
-Player | Score: 2050 | Level: 2 | WIN | 2026-12-12 00:02:26
