@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <ncurses.h>
 #include <string>
 #include <unistd.h>
@@ -46,6 +47,50 @@ bool isBubble(char tile) {
     return tile == 'R' || tile == 'G' || tile == 'B' ||
            tile == 'Y' || tile == 'P';
 }
+
+
+// ==========================================
+// ==========================================
+// PENYIMPANAN OTOMATIS HASIL PERMAINAN
+// ==========================================
+
+bool saveGameResult(const string& result) {
+    ofstream scores("data/scores.txt", ios::app);
+    ofstream history("data/game_history.txt", ios::app);
+
+    if (!scores || !history) {
+        return false;
+    }
+
+    time_t now = time(nullptr);
+    tm* localTime = localtime(&now);
+
+    char timestamp[32] = "Unknown";
+    if (localTime != nullptr) {
+        strftime(timestamp, sizeof(timestamp),
+                 "%Y-%m-%d %H:%M:%S", localTime);
+    }
+
+    if (history.tellp() == 0) {
+        history << "BUBBLE SHOOTER - GAME HISTORY\n";
+        history << "=============================\n";
+    }
+
+    scores << "Player | Score: " << score
+           << " | Level: " << level
+           << " | " << result
+           << " | " << timestamp << '\n';
+
+    history << "Player | Level " << level
+            << " | " << result
+            << " | Score: " << score
+            << " | " << timestamp << '\n';
+
+    return scores.good() && history.good();
+}
+
+// INISIALISASI NCURSES
+// ==========================================
 
 void initializeGame() {
     srand(static_cast<unsigned int>(time(nullptr)));
@@ -1146,6 +1191,7 @@ void startGame(int chosenLevel) {
         }
 
         if (levelComplete) {
+            saveGameResult("WIN");
             if (level >= highestUnlockedLevel)
                 highestUnlockedLevel = level + 1;
 
@@ -1160,6 +1206,7 @@ void startGame(int chosenLevel) {
                 initializeBoard();
             }
         } else if (gameOver) {
+            saveGameResult("LOSE");
             int choice = showDefeatScreen();
 
             if (choice == 'r' || choice == 'R') {
